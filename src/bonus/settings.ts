@@ -1,5 +1,5 @@
 import type { GameSettings } from '../interfaces';
-import type { Difficulty } from '../types';
+import type { Difficulty, GameMode, PlayerColor } from '../types';
 
 export function getBonusSettingsTemplate(): string {
   return `<fieldset class="bonus-settings">
@@ -22,39 +22,117 @@ export function getBonusSettingsTemplate(): string {
 function input(id: string): HTMLInputElement {
   return document.getElementById(id) as HTMLInputElement;
 }
+
 function select(id: string): HTMLSelectElement {
   return document.getElementById(id) as HTMLSelectElement;
 }
 
-function updateFields(settings: GameSettings): void {
-  const computer = select('game-mode').value === 'computer';
+interface NameDraft {
+  mode: GameMode;
+  player: PlayerColor;
+  humanNames: Record<PlayerColor, string>;
+  computerName: string;
+}
+
+function getMode(): GameMode {
+  return select('game-mode').value === 'computer' ? 'computer' : 'human';
+}
+
+function createDraft(settings: GameSettings): NameDraft {
   const player = settings.player ?? 'blue';
+  const humanNames = { ...settings.names };
+
+  if (settings.mode === 'computer') {
+    humanNames[player === 'blue' ? 'orange' : 'blue'] = '';
+  }
+
+  return {
+    mode: settings.mode,
+    player,
+    humanNames,
+    computerName: humanNames[player]
+  };
+}
+
+function saveDraft(draft: NameDraft): void {
+  if (draft.mode === 'computer') {
+    draft.computerName = input(`${draft.player}-name`).value;
+  } else {
+    draft.humanNames = {
+      blue: input('blue-name').value,
+      orange: input('orange-name').value
+    };
+  }
+}
+
+function updateNameField(color: PlayerColor, draft: NameDraft): void {
+  const field = input(`${color}-name`);
+  const computer = draft.mode === 'computer' && draft.player !== color;
+
+  field.disabled = computer;
+  field.placeholder = color === 'blue' ? 'Blue Player' : 'Orange Player';
+  field.value = computer
+    ? 'Computer'
+    : draft.mode === 'computer'
+      ? draft.computerName
+      : draft.humanNames[color];
+}
+
+function updateFields(draft: NameDraft): void {
   const group = document.getElementById('difficulty-group');
-  if (group) group.hidden = !computer;
-  input('blue-name').disabled = computer && player === 'orange';
-  input('orange-name').disabled = computer && player === 'blue';
-  input('blue-name').placeholder = input('blue-name').disabled ? 'Computer' : 'Blue Player';
-  input('orange-name').placeholder = input('orange-name').disabled ? 'Computer' : 'Orange Player';
+
+  if (group) group.hidden = draft.mode !== 'computer';
+
+  updateNameField('blue', draft);
+  updateNameField('orange', draft);
+}
+
+function syncDraft(settings: GameSettings, draft: NameDraft): void {
+  const mode = getMode();
+  const player = settings.player ?? 'blue';
+
+  if (mode === draft.mode && player === draft.player) return;
+
+  saveDraft(draft);
+
+  if (mode === 'computer' && draft.mode === 'human') {
+    draft.computerName = draft.humanNames[player];
+  }
+
+  draft.mode = mode;
+  draft.player = player;
+  updateFields(draft);
 }
 
 export function connectBonusSettings(settings: GameSettings): void {
   select('game-mode').value = settings.mode;
   select('difficulty').value = settings.difficulty;
-  input('blue-name').value = settings.names.blue === 'Computer' ? '' : settings.names.blue;
-  input('orange-name').value = settings.names.orange === 'Computer' ? '' : settings.names.orange;
-  document.getElementById('settings-form')?.addEventListener('change', () => updateFields(settings));
-  document.getElementById('settings-form')?.addEventListener('submit', (event) => event.preventDefault());
-  updateFields(settings);
+
+  const draft = createDraft(settings);
+  updateFields(draft);
+
+  const form = document.getElementById('settings-form');
+
+  form?.addEventListener('change', () => syncDraft(settings, draft));
+  form?.addEventListener('submit', (event) => event.preventDefault());
 }
 
 export function readBonusSettings(settings: GameSettings): boolean {
   settings.mode = select('game-mode').value === 'computer' ? 'computer' : 'human';
   settings.difficulty = select('difficulty').value as Difficulty;
+
   const blue = input('blue-name');
   const orange = input('orange-name');
+
   settings.names = {
-    blue: blue.disabled ? 'Computer' : blue.value.trim() || 'Blue Player',
-    orange: orange.disabled ? 'Computer' : orange.value.trim() || 'Orange Player'
+    blue: settings.mode === 'computer' && settings.player === 'orange'
+      ? 'Computer'
+      : blue.value.trim() || 'Blue Player',
+
+    orange: settings.mode === 'computer' && settings.player !== 'orange'
+      ? 'Computer'
+      : orange.value.trim() || 'Orange Player'
   };
+
   return Boolean(settings.theme && settings.player && settings.boardSize);
 }
