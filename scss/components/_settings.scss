@@ -56,11 +56,14 @@
         }
     }
 
-    &__form {
-        display: flex;
-        flex-direction: column;
-        gap: 54px;
-    }
+        &__form {
+            display: flex;
+            flex-direction: column;
+            gap: 54px;
+            width: 350px;
+            max-width: 100%;
+            flex-shrink: 0;
+        }
 
     &__side {
         display: flex;
