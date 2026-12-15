@@ -6,7 +6,7 @@
 
 .summary {
     display: grid;
-    grid-template-columns: 122px 140px 138px max-content;
+    grid-template-columns: 110px 120px 130px max-content;
     width: max-content;
     max-width: 100%;
     align-items: center;
@@ -72,6 +72,12 @@
         overflow-wrap: anywhere;
     }
 
-    .summary__item::after { display: none; }
-    .summary .btn--start { justify-content: center; padding: 10px 6px; }
+    .summary__item::after {
+        display: none;
+    }
+
+    .summary .btn--start {
+        justify-content: center;
+        padding: 10px 6px;
+    }
 }
