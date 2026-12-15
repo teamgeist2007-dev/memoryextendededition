@@ -1,0 +1,125 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Header über dem Spielfeld
+// ========================================
+
+.game-header {
+    width: 100%;
+    min-height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: var(--header-padding);
+    background: var(--header-bg);
+    border-radius: var(--header-radius);
+
+    @include abs.respond(zero, md) {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px;
+    }
+}
+
+// ========================================
+// Punktestand
+// ========================================
+
+.score {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 46px;
+    padding: 8px 20px;
+    background: var(--score-bg);
+    border-radius: var(--score-radius);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: abs.px-to-rem(22);
+
+    &__entry {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        &--blue {
+            color: var(--blue);
+        }
+
+        &--orange {
+            color: var(--orange);
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        width: 20px;
+        height: 22px;
+        @include abs.svg-fill;
+    }
+}
+
+.theme-code-vibes .score {
+    min-height: 62px;
+    padding: 17px 20px;
+}
+
+.theme-foods .score {
+    gap: 40px;
+    min-height: 54px;
+}
+
+// ========================================
+// Aktueller Spieler
+// ========================================
+
+.current-player {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: clamp(18px, 2.2vw, 32px);
+    font-weight: 600;
+
+    &__icon {
+        display: inline-flex;
+        width: 41px;
+        height: 40px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        color: abs.c(white);
+        transition: background-color 0.3s ease;
+        animation: player-change 0.4s ease;
+        @include abs.svg-fill;
+
+        &--blue {
+            background: var(--blue);
+        }
+
+        &--orange {
+            background: var(--orange);
+        }
+    }
+}
+
+.theme-code-vibes .current-player__icon {
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    background: none;
+
+    &--blue {
+        color: var(--blue);
+    }
+
+    &--orange {
+        color: var(--orange);
+    }
+}
+
+@keyframes player-change {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+}

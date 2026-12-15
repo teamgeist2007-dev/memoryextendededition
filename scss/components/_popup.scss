@@ -1,0 +1,82 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Popup zum Verlassen des Spiels (dialog)
+// ========================================
+
+.popup {
+    max-width: calc(100vw - 48px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.55);
+        animation: backdrop-in 0.3s ease-out;
+    }
+
+    &__box {
+        max-width: 540px;
+        padding: 40px;
+        background: var(--popup-bg);
+        border-radius: var(--popup-radius);
+        color: var(--popup-text);
+        text-align: center;
+        animation: popup-in 0.3s ease-out;
+    }
+
+    &__title {
+        margin-bottom: 40px;
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: abs.px-to-rem(28);
+        line-height: 1.3;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    &__btn {
+        padding: 14px 24px;
+        border-radius: calc(var(--popup-radius) / 3);
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: abs.px-to-rem(18);
+        text-transform: var(--exit-transform);
+        @include abs.hover-lift;
+
+        &--back {
+            background: var(--popup-back-bg);
+            color: var(--popup-back-text);
+            border: var(--popup-back-border);
+        }
+
+        &--quit {
+            background: var(--popup-quit-bg);
+            color: var(--popup-quit-text);
+            border: var(--popup-quit-border);
+        }
+    }
+}
+
+.theme-foods .popup__title {
+    font-weight: 400;
+}
+
+@keyframes popup-in {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0;
+    }
+}

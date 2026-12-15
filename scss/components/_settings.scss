@@ -1,0 +1,125 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Settings-Seite
+// ========================================
+
+.settings {
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 120px;
+    background: abs.c(white);
+    color: abs.c(dark);
+
+    @include abs.respond(zero, lg) {
+        padding: 48px 24px;
+    }
+
+    &__headline {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 48px;
+        padding: 0 8px 12px;
+        font-family: abs.font(headline);
+        font-size: abs.px-to-rem(54);
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            right: -8px;
+            bottom: 0;
+            height: 3px;
+            background: abs.c(yellow);
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            bottom: -4px;
+            width: 10px;
+            height: 10px;
+            background: abs.c(yellow);
+            transform: rotate(45deg);
+        }
+    }
+
+    &__content {
+        display: flex;
+        justify-content: space-between;
+        gap: 48px;
+
+        @include abs.respond(zero, lg) {
+            flex-direction: column;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 54px;
+    }
+
+    &__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 42px;
+
+        @include abs.respond(zero, lg) {
+            align-items: stretch;
+        }
+    }
+
+    &__preview {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+    }
+}
+
+// ========================================
+// Eine Gruppe mit Überschrift und Optionen
+// ========================================
+
+.settings-group {
+    border: none;
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        font-family: abs.font(text);
+        font-weight: 700;
+        font-size: abs.px-to-rem(24);
+    }
+
+    &__icon {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        @include abs.svg-fill;
+
+        &--theme {
+            color: abs.c(pink);
+        }
+
+        &--player {
+            color: abs.c(turquoise);
+        }
+
+        &--board {
+            color: abs.c(board-blue);
+        }
+    }
+
+    &__options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-left: 44px;
+    }
+}

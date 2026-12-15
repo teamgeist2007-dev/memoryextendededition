@@ -1,0 +1,38 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:color';
+@use './variables' as var;
+
+// ========================================
+// Pixel in rem umrechnen
+// ========================================
+
+@function px-to-rem($px, $base: 16) {
+    @return math.div($px, $base) * 1rem;
+}
+
+// ========================================
+// Farbe heller oder dunkler machen
+// ========================================
+
+@function theme-color($color, $tone: normal) {
+    @if $tone == light {
+        @return color.adjust($color, $lightness: 10%);
+    } @else if $tone == dark {
+        @return color.adjust($color, $lightness: -10%);
+    } @else {
+        @return $color;
+    }
+}
+
+// ========================================
+// Farbe und Schrift aus den Maps holen
+// ========================================
+
+@function c($name) {
+    @return map.get(var.$colors, $name);
+}
+
+@function font($name) {
+    @return map.get(var.$fonts, $name);
+}

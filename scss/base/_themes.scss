@@ -1,0 +1,24 @@
+@use 'sass:meta';
+@use '../abstract/main' as abs;
+
+// ========================================
+// Jedes Theme bekommt seine CSS-Variablen
+// ========================================
+
+@each $theme, $values in abs.$themes {
+    .theme-#{$theme} {
+        @each $key, $value in $values {
+            --#{$key}: #{meta.inspect($value)};
+        }
+    }
+}
+
+// ========================================
+// Eigener Hintergrund in der Vorschau
+// ========================================
+
+@each $theme, $background in abs.$preview-backgrounds {
+    .preview.theme-#{$theme} {
+        --bg: #{meta.inspect($background)};
+    }
+}

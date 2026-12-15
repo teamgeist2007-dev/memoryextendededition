@@ -1,0 +1,15 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Abstands-Klassen aus der Map
+// ========================================
+
+@each $name, $size in abs.$sizes {
+    .margin-#{$name} {
+        margin: $size;
+    }
+
+    .padding-#{$name} {
+        padding: $size;
+    }
+}

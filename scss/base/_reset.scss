@@ -1,0 +1,30 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Reset und Grundwerte
+// ========================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    color-scheme: light;
+}
+
+body {
+    min-height: 100vh;
+    background: abs.c(white);
+    color: abs.c(dark);
+    font-family: abs.font(ui);
+}
+
+button {
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}

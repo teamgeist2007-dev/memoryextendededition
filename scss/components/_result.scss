@@ -1,0 +1,133 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Ergebnis-Seiten: Game over, Gewinner, Unentschieden
+// ========================================
+
+.result {
+    position: relative;
+    overflow: hidden;
+    gap: 64px;
+    padding: 48px 24px;
+    background: var(--result-bg);
+    color: var(--result-text);
+    text-align: center;
+    @include abs.flex-center(column);
+
+    &--game-over {
+        gap: 104px;
+        background: var(--gameover-bg);
+    }
+
+    &__headline {
+        color: var(--result-headline);
+        font-family: var(--font);
+        font-weight: 900;
+        font-size: clamp(56px, 9vw, 124px);
+        line-height: 1;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        animation: result-in 0.6s ease-out;
+    }
+
+    &__final-score {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        animation: result-in 0.6s ease-out 0.3s backwards;
+    }
+
+    &__final-title {
+        font-weight: 700;
+        font-size: abs.px-to-rem(28);
+        letter-spacing: 0.07em;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        animation: result-in 0.6s ease-out;
+    }
+
+    &__subline {
+        font-size: abs.px-to-rem(32);
+    }
+
+    &__name {
+        font-weight: 700;
+        font-size: clamp(40px, 5vw, 64px);
+        letter-spacing: 0.04em;
+        text-transform: var(--result-name-transform);
+
+        &--blue {
+            color: var(--blue);
+        }
+
+        &--orange {
+            color: var(--orange);
+        }
+    }
+
+    // ---------- Bilder: Figur, Pokal, Waage ----------
+
+    &__visual {
+        display: inline-flex;
+        animation: result-pop 0.6s ease-out 0.2s backwards;
+    }
+
+    &__pawn,
+    &__scale {
+        display: block;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+    }
+
+    &__pawn {
+        width: 200px;
+        height: 250px;
+        mask-image: url('/img/pawn.png');
+
+        &--blue {
+            background: var(--blue);
+        }
+
+        &--orange {
+            background: var(--orange);
+        }
+    }
+
+    &__scale {
+        width: 339.42px;
+        height: 272.08px;
+        max-width: 80vw;
+        background: var(--result-headline);
+        mask-image: url('/img/scale.png');
+    }
+
+    &__trophy {
+        width: 288px;
+        height: 344px;
+        object-fit: contain;
+        max-width: 70vw;
+        filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.25));
+        animation: result-pop 0.6s ease-out 0.2s backwards;
+    }
+
+    &__confetti {
+        position: absolute;
+        top: -32px;
+        left: 50%;
+        width: min(1233.92px, 100%);
+        translate: -50% 0;
+        height: 358.88px;
+        background-image: url('/img/confetti.png');
+        background-repeat: no-repeat;
+        background-position: center top;
+        background-size: 100% 100%;
+        animation: confetti-fall 1.2s ease-out;
+        pointer-events: none;
+    }
+}

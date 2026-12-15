@@ -1,0 +1,75 @@
+@use './theme-code-vibes' as code-vibes;
+@use './theme-gaming' as gaming;
+@use './theme-da-projects' as da-projects;
+@use './theme-foods' as foods;
+
+// ========================================
+// Breakpoints für Media Queries
+// ========================================
+
+$breakpoints: (
+    zero: 0px,
+    sm: 480px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px,
+    xxl: 1920px
+);
+
+// ========================================
+// Abstände
+// ========================================
+
+$sizes: (
+    s: 8px,
+    m: 16px,
+    l: 24px
+);
+
+// ========================================
+// Grundfarben (Start- und Settings-Seite)
+// ========================================
+
+$colors: (
+    dark: #303131,
+    white: #ffffff,
+    yellow: #f0ea6e,
+    light-grey: #f6f6f6,
+    grey: #6b6b6b,
+    disabled-bg: #e2e2e2,
+    disabled-text: #a6a6a6,
+    pink: #e91e8c,
+    turquoise: #4dd5bc,
+    board-blue: #1e40d8
+);
+
+// ========================================
+// Schriften
+// ========================================
+
+$fonts: (
+    headline: ('Red Rose', sans-serif),
+    text: ('Almarai', sans-serif),
+    ui: ('Figtree', sans-serif)
+);
+
+// ========================================
+// Theme-Werte: werden zu CSS-Variablen (--name)
+// ========================================
+
+$themes: (
+    code-vibes: code-vibes.$values,
+    gaming: gaming.$values,
+    da-projects: da-projects.$values,
+    foods: foods.$values
+);
+
+// ========================================
+// Hintergrund der Vorschau auf der Settings-Seite
+// ========================================
+
+$preview-backgrounds: (
+    gaming: linear-gradient(160deg, #2b4f60, #1e7594),
+    da-projects: #c5e6f3,
+    foods: #ece3d9
+);

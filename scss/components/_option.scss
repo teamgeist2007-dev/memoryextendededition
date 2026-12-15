@@ -1,0 +1,80 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Eine Radio-Option mit gelbem Pfeil
+// ========================================
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: abs.font(ui);
+    font-size: abs.px-to-rem(20);
+    cursor: pointer;
+
+    &__input {
+        appearance: none;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border: 2px solid abs.c(dark);
+        border-radius: 50%;
+        cursor: pointer;
+
+        &::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: abs.c(dark);
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        &:checked::after {
+            transform: scale(1);
+        }
+
+        &:focus-visible {
+            outline: 2px solid abs.c(yellow);
+            outline-offset: 2px;
+        }
+    }
+
+    &:hover &__label {
+        font-weight: 600;
+    }
+
+    &__arrow {
+        position: relative;
+        width: 0;
+        height: 2px;
+        background: abs.c(yellow);
+        transition: width 0.3s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            right: -4px;
+            top: -4px;
+            width: 8px;
+            height: 8px;
+            background: abs.c(yellow);
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.3s ease 0.15s;
+        }
+    }
+
+    &:has(input:checked) &__label {
+        font-weight: 700;
+    }
+
+    &:has(input:checked) &__arrow {
+        width: 40px;
+
+        &::after {
+            transform: rotate(45deg) scale(1);
+        }
+    }
+}

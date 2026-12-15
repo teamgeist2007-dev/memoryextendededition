@@ -1,0 +1,69 @@
+@use 'sass:map';
+@use './variables' as var;
+
+// ========================================
+// Flexbox zentrieren
+// ========================================
+
+@mixin flex-center($direction: column) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
+
+// ========================================
+// Einblenden mit Animation
+// ========================================
+
+@mixin fade-in($time: 0.3s, $ease: ease-in-out) {
+    animation: fadeIn $time $ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+// ========================================
+// Media Queries mit Breakpoint-Map
+// ========================================
+
+@mixin respond($minsize: zero, $maxsize: xxl) {
+    @media screen and
+        (min-width: map.get(var.$breakpoints, $minsize)) and
+        (max-width: map.get(var.$breakpoints, $maxsize)) {
+        @content;
+    }
+}
+
+// ========================================
+// Leichter Hover-Effekt für Buttons
+// ========================================
+
+@mixin hover-lift($distance: -2px) {
+    transition: transform 0.2s ease, filter 0.2s ease;
+
+    &:hover {
+        transform: translateY($distance);
+        filter: brightness(1.1);
+    }
+}
+
+// ========================================
+// SVG füllt das Eltern-Element
+// ========================================
+
+@mixin svg-fill {
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+}

@@ -1,0 +1,35 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Spielfeld als Grid
+// ========================================
+
+.board {
+    --card-max: 120px;
+    --card-gap: 16px;
+    --card-w: min(
+        var(--card-max),
+        calc((100vh - 260px) / var(--rows) * var(--card-ratio) - var(--card-gap)),
+        calc((100vw - 48px) / var(--cols) - var(--card-gap))
+    );
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--card-w));
+    gap: var(--card-gap);
+}
+
+// Abstand je nach Spielfeldgröße (Figma: 16 Karten 16px, 24 und 36 Karten je Theme)
+.board--24 {
+    --card-gap: var(--card-gap-24);
+}
+
+.board--36 {
+    --card-gap: var(--card-gap-36);
+}
+
+.theme-gaming .board {
+    --card-max: 105px;
+}
+
+.theme-foods .board {
+    --card-max: 122px;
+}

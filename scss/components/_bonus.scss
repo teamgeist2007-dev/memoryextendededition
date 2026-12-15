@@ -1,0 +1,65 @@
+@use '../abstract/main' as abs;
+
+.bonus-settings {
+    display: grid;
+    gap: 8px;
+    border: 1px solid #d5d5d5;
+    padding: 16px;
+    border-radius: 12px;
+    min-width: 0;
+    legend { font-weight: 700; padding: 0 8px; }
+    label { font-weight: 600; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 6px; font: inherit; }
+    input:disabled { background: #eee; }
+}
+.bonus-fields { display: grid; gap: 8px; }
+.bonus-fields[hidden] { display: none; }
+.bonus-button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    @include abs.hover-lift;
+}
+.bonus-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.game__content > .bonus-stats { margin-top: -36px; margin-bottom: -30px; }
+.game--36 .game__content > .bonus-stats { margin: 0; }
+.bonus-player { overflow-wrap: anywhere; }
+.bonus-result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; }
+.result__name { overflow-wrap: anywhere; max-width: 90vw; }
+.bonus-highscores {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px 16px;
+    text-align: center;
+    h1 { font-size: clamp(32px, 6vw, 72px); }
+    select { font: inherit; padding: 8px; max-width: 100%; border-radius: 6px; }
+}
+.bonus-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.bonus-filters label { display: grid; gap: 8px; }
+.bonus-table {
+    width: min(100%, 760px);
+    overflow-x: auto;
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 8px; border-bottom: 1px solid currentColor; text-align: center; }
+    td:nth-child(2) { overflow-wrap: anywhere; max-width: 240px; }
+    @include abs.respond(zero, md) { th, td { padding: 8px 4px; font-size: 14px; } }
+}
+
+.game-header { flex-wrap: wrap; }
+.current-player__icon { flex-shrink: 0; }
+.current-player { min-width: 0; flex-wrap: wrap; }
+.bonus-player { max-width: 14ch; font-size: 0.65em; }
+.settings__form, .settings__side { min-width: 0; }

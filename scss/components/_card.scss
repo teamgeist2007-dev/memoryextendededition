@@ -1,0 +1,78 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Memory-Karte mit Flip-Animation
+// ========================================
+
+.card {
+    width: var(--card-w);
+    aspect-ratio: var(--card-ratio);
+    padding: 0;
+    background: none;
+    perspective: 1000px;
+
+    &:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    &:not(&--flipped):hover &__inner {
+        transform: translateY(-4px);
+    }
+
+    &__inner {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.5s ease;
+    }
+
+    &--flipped &__inner {
+        transform: rotateY(180deg);
+    }
+
+    &__face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border-radius: var(--card-radius);
+        backface-visibility: hidden;
+    }
+
+    &__back {
+        background: var(--card-back);
+        color: var(--card-icon);
+        box-shadow: var(--card-shadow);
+
+        svg {
+            width: 40%;
+        }
+    }
+
+    &__front {
+        background: var(--card-front);
+        box-shadow: var(--card-shadow);
+        transform: rotateY(180deg);
+
+        img {
+            width: var(--motif-w);
+            height: var(--motif-h);
+            object-fit: contain;
+        }
+    }
+
+    &--matched &__front {
+        box-shadow: inset 0 0 0 3px var(--accent), 0 0 12px var(--accent);
+        animation: card-match 0.4s ease;
+    }
+}
+
+@keyframes card-match {
+    50% {
+        transform: rotateY(180deg) scale(1.08);
+    }
+}

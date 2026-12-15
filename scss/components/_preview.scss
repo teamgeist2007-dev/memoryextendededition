@@ -1,0 +1,148 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Theme-Vorschau mit Mini-Header und zwei Karten
+// ========================================
+
+.preview {
+    position: relative;
+    width: 460px;
+    max-width: 100%;
+    aspect-ratio: 460 / 412;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--bg);
+    animation: preview-in 0.4s ease;
+
+    &__header {
+        position: absolute;
+        top: 4%;
+        left: 4%;
+        right: 4%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 6px;
+        background: var(--header-bg);
+        border-radius: calc(var(--header-radius) / 2);
+        color: var(--text);
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: 8px;
+
+        svg {
+            width: 8px;
+            height: 8px;
+            margin-right: 2px;
+            vertical-align: -1px;
+        }
+    }
+
+    &__score {
+        display: flex;
+        gap: 6px;
+        padding: 3px 6px;
+        background: var(--score-bg);
+        border-radius: calc(var(--score-radius) / 2);
+
+        &--reverse {
+            flex-direction: row-reverse;
+        }
+    }
+
+    &__score-blue {
+        color: var(--blue);
+    }
+
+    &__score-orange {
+        color: var(--orange);
+    }
+
+    &__current-icon {
+        display: inline-flex;
+        padding: 1px 2px;
+        border-radius: 2px;
+        background: var(--blue);
+        color: abs.c(white);
+
+        svg {
+            margin: 0;
+        }
+    }
+
+    &__exit {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 6px;
+        background: var(--exit-bg);
+        border: var(--exit-border);
+        border-width: 1px;
+        border-radius: calc(var(--exit-radius) / 2);
+        color: var(--exit-text);
+        text-transform: var(--exit-transform);
+    }
+
+    &__card {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 41.3%;
+        height: 48.5%;
+        overflow: hidden;
+        border-radius: var(--card-radius);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+        &--back {
+            left: 15.2%;
+            top: 26.7%;
+            z-index: 1;
+            background: var(--card-back);
+            color: rgba(255, 255, 255, 0.35);
+            transform: rotate(-6deg);
+
+            svg {
+                width: 34%;
+            }
+        }
+
+        &--front {
+            left: 45.7%;
+            top: 31.6%;
+            background: var(--card-front);
+            transform: rotate(12deg);
+
+            img {
+                width: var(--motif-w);
+                height: var(--motif-h);
+                object-fit: contain;
+            }
+        }
+    }
+}
+
+// ========================================
+// Abweichungen je Theme
+// ========================================
+
+.theme-da-projects .preview__header,
+.theme-foods .preview__header {
+    background: abs.c(white);
+}
+
+.theme-code-vibes .preview__current-icon {
+    background: none;
+    color: var(--blue);
+}
+
+@keyframes preview-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

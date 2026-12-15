@@ -1,0 +1,97 @@
+@use '../abstract/main' as abs;
+
+.theme-code-vibes.result {
+    &--game-over { gap: 124px; }
+    &--winner { padding-top: 234px; }
+    .result__headline {
+        font-weight: 700;
+        letter-spacing: 0;
+        text-shadow: -7px 0 8px rgba(77, 213, 188, 0.5);
+    }
+    &--game-over .result__headline { text-transform: none; }
+    .result__subline { font-size: 40px; }
+    .result__name { font-size: clamp(36px, 5vw, 60px); letter-spacing: 0; }
+    .result__final-title { font-weight: 400; font-size: 26px; letter-spacing: 0; }
+    .score { gap: 32px; }
+    .score__entry { gap: 4px; }
+    .btn--result { font-size: 24px; min-height: 62px; min-width: 204px; justify-content: center; }
+}
+
+.theme-gaming.result {
+    .result__subline { font-size: 28px; font-weight: 700; letter-spacing: 0.07em; }
+    .result__name { letter-spacing: 0.07em; }
+    .result__name--blue { color: #2bb1ff; }
+    .result__name--orange { color: #ea6900; }
+    &--draw .result__headline { font-weight: 700; font-size: clamp(56px, 9vw, 128px); }
+    .score { width: 222px; min-height: 66px; padding: 8px 16px; gap: 40px; border-radius: 10px; justify-content: center; }
+    .score__entry { gap: 8px; }
+    .btn--result { padding: 12px 20px; font-size: 20px; letter-spacing: 0.04em; min-height: 49px; }
+}
+
+.theme-da-projects.result {
+    .result__headline { font-weight: 800; letter-spacing: 0; font-size: clamp(56px, 9.1vw, 130px); }
+    &--draw .result__headline { font-size: clamp(56px, 9vw, 128px); }
+    .result__name { color: abs.c(white); font-size: clamp(40px, 6vw, 80px); letter-spacing: 0; }
+    .result__subline { font-size: 40px; }
+    .result__final-title { font-size: 40px; font-weight: 500; letter-spacing: 0; }
+    .score { width: 220px; min-height: 76px; padding: 0 16px; gap: 40px; border-radius: 10px; justify-content: center; }
+    .result__visual {
+        filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
+    }
+    .btn--result { padding: 12px 20px; font-size: 20px; min-height: 48px; min-width: 96px; justify-content: center; }
+}
+
+.theme-foods.result {
+    &--game-over { --result-headline: #ffffff; --result-text: #ffffff; }
+    .result__headline { font-weight: 600; letter-spacing: 0; font-size: clamp(56px, 9.1vw, 130px); }
+    &--draw .result__headline { font-size: clamp(56px, 9vw, 128px); }
+    &--draw .result__subline { color: var(--result-headline); }
+    .result__name { color: var(--result-text); font-weight: 600; font-size: clamp(40px, 6vw, 80px); letter-spacing: 0; }
+    .result__subline { font-size: 40px; font-weight: 600; }
+    .result__final-title { font-size: 42px; font-weight: 600; letter-spacing: 0; }
+    .score { width: 220px; min-height: 76px; padding: 0 16px; gap: 40px; border-radius: 0; justify-content: center; }
+    .result__visual { padding: 24px 30px; background: #f7e6d5; box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25); }
+    .result__pawn--orange { background: #f58e39; }
+    &--draw .result__visual { width: 312px; max-width: 90vw; height: 285px; align-items: center; justify-content: center; padding: 0; }
+    .result__scale { width: 263.22px; height: 211px; max-width: 85%; }
+    .btn--result { padding: 12px 20px; font-family: 'Delius Unicase', cursive; font-size: 16px; min-width: 97px; min-height: 45px; justify-content: center; box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2); }
+}
+
+// Bei diesen Themes gehört die Waage zur Textgruppe.
+.theme-gaming.result--draw,
+.theme-da-projects.result--draw,
+.theme-foods.result--draw {
+    .result__text { margin-bottom: -56px; }
+}
+
+@media (max-width: 600px) {
+    .result { gap: 32px; }
+    .theme-code-vibes.result--winner { padding-top: 140px; }
+    .theme-code-vibes.result--game-over { gap: 48px; }
+    .result.result--game-over { gap: 48px; }
+    .theme-gaming.result--draw .result__text,
+    .theme-da-projects.result--draw .result__text,
+    .theme-foods.result--draw .result__text { margin-bottom: -24px; }
+    .theme-code-vibes.result--winner .result__confetti { height: 150px; }
+}
+
+@keyframes result-in {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes result-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes confetti-fall {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}

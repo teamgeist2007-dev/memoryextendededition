@@ -1,0 +1,11 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Schriftgrößen-Klassen aus der Map
+// ========================================
+
+@each $name, $size in abs.$sizes {
+    .text-#{$name} {
+        font-size: $size;
+    }
+}

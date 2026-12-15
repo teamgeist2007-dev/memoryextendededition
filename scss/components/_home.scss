@@ -1,0 +1,65 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Startseite
+// ========================================
+
+.home {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: abs.c(dark);
+    color: abs.c(white);
+    @include abs.flex-center(row);
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        gap: 48px;
+        padding: 24px;
+        @include abs.flex-center(column);
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__subline {
+        font-family: abs.font(text);
+        font-size: clamp(24px, 3.3vw, 48px);
+    }
+
+    &__headline {
+        font-family: abs.font(headline);
+        font-weight: 700;
+        font-size: clamp(48px, 9.7vw, 140px);
+        line-height: 1;
+    }
+
+    // Werte aus Figma (Frame 1440 x 1024), Drehung, Farbe und Deckkraft stecken in der SVG
+    &__controller {
+        position: absolute;
+        left: 0;
+        top: 53.3%;
+        width: 25.2%;
+        transform-origin: 30% 50%;
+        animation: controller-wobble 4s ease-in-out infinite;
+        pointer-events: none;
+    }
+}
+
+// ========================================
+// Controller wippt leicht hin und her
+// ========================================
+
+@keyframes controller-wobble {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-6deg) translateY(-16px);
+    }
+}
