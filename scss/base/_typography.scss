@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Schriftgrößen-Klassen aus der Map
+// Font size classes from the map
 // ========================================
 
 @each $name, $size in abs.$sizes {

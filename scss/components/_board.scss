@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Spielfeld als Grid
+// Game board grid
 // ========================================
 
 .board {
@@ -17,7 +17,7 @@
     gap: var(--card-gap);
 }
 
-// Abstand je nach Spielfeldgröße (Figma: 16 Karten 16px, 24 und 36 Karten je Theme)
+// Board-size spacing (Figma: 16px for 16 cards, theme-specific for 24 and 36)
 .board--24 {
     --card-gap: var(--card-gap-24);
 }
@@ -32,4 +32,19 @@
 
 .theme-foods .board {
     --card-max: 122px;
+}
+
+
+// Short landscape screens can scroll instead of shrinking the cards to fit.
+@media (orientation: landscape) and (max-height: 600px) {
+    .board {
+        --card-gap: 8px;
+        --card-w: min(var(--card-max), calc((100vw - 48px - (var(--cols) - 1) * var(--card-gap)) / var(--cols)));
+    }
+    .game {
+        padding-top: 16px;
+        padding-bottom: 24px;
+    }
+    .game__content { gap: 20px; }
+    .game--36 .game__content { gap: 20px; }
 }

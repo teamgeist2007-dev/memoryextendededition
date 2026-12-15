@@ -9,7 +9,11 @@ const SMALL_BOARD_COLUMNS = 4;
 const LARGE_BOARD_COLUMNS = 6;
 
 /**
- * Mischt ein Array und gibt ein neues Array zurück.
+ * Shuffles an array and returns a new array.
+ *
+ * @typeParam T - The array element type.
+ * @param items - The array whose elements are shuffled in a copy.
+ * @returns A shuffled copy of the input array.
  */
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
@@ -23,7 +27,11 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /**
- * Erstellt ein gemischtes Deck mit zwei Karten pro Motiv.
+ * Creates a shuffled deck with two cards per motif.
+ *
+ * @param motifs - The image paths available for card pairs.
+ * @param size - The requested number of cards.
+ * @returns The shuffled deck of card pairs.
  */
 function createCards(motifs: string[], size: BoardSize): Card[] {
   const chosenMotifs = shuffle(motifs).slice(0, size / CARDS_PER_PAIR);
@@ -41,7 +49,10 @@ function createCards(motifs: string[], size: BoardSize): Card[] {
 }
 
 /**
- * Erstellt den Startzustand aus den Einstellungen.
+ * Creates the initial game state from the settings.
+ *
+ * @param settings - The selected game settings.
+ * @returns The initial game state.
  */
 export function createGameState(settings: GameSettings): GameState {
   const theme = getTheme(settings.theme ?? 'code-vibes');
@@ -64,21 +75,30 @@ export function createGameState(settings: GameSettings): GameState {
 }
 
 /**
- * Gibt den anderen Spieler zurück.
+ * Returns the other player.
+ *
+ * @param player - The selected player color.
+ * @returns The opposite player color.
  */
 export function getOtherPlayer(player: PlayerColor): PlayerColor {
   return player === 'blue' ? 'orange' : 'blue';
 }
 
 /**
- * Prüft, ob alle Karten gefunden sind.
+ * Checks whether all cards are matched.
+ *
+ * @param cards - The cards to examine.
+ * @returns Whether every card has been matched.
  */
 export function isGameOver(cards: Card[]): boolean {
   return cards.every((card) => card.isMatched);
 }
 
 /**
- * Gibt den Gewinner oder bei Gleichstand null zurück.
+ * Returns the winner, or null for a draw.
+ *
+ * @param scores - The points scored by each player.
+ * @returns The winning player color, or null when the scores are equal.
  */
 export function getWinner(
   scores: Record<PlayerColor, number>
@@ -89,7 +109,10 @@ export function getWinner(
 }
 
 /**
- * Gibt die Anzahl der Spalten zurück.
+ * Returns the number of columns.
+ *
+ * @param size - The total number of cards in the board.
+ * @returns The number of board columns.
  */
 export function getColumns(size: number): number {
   return size === SMALL_BOARD_SIZE

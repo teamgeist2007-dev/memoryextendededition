@@ -1,5 +1,7 @@
 /**
- * Baut das HTML der Startseite.
+ * Builds the home screen HTML.
+ *
+ * @returns The generated HTML markup.
  */
 export function getHomeTemplate(): string {
   return `

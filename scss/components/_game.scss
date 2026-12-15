@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Gemeinsame Bildschirm-Fläche aller Spielseiten
+// Shared screen area for all game screens
 // ========================================
 
 .screen {
@@ -12,7 +12,7 @@
 }
 
 // ========================================
-// Spielseite
+// Game screen
 // ========================================
 
 .game {
@@ -27,12 +27,12 @@
         gap: 54px;
     }
 
-    // 16 Karten: Abstand oben je Theme (Figma)
+    // 16 cards: theme-specific top spacing (Figma)
     &--16 {
         padding-top: var(--content-top-16);
     }
 
-    // 36 Karten: weniger Abstand, damit alles auf den Bildschirm passt (Werte aus Figma)
+    // 36 cards: reduced spacing for the Figma desktop layout
     &--36 {
         padding-top: 10px;
     }

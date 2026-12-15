@@ -6,7 +6,13 @@ import { getPlayerIcon } from './board';
 import { getBonusSettingsTemplate } from '../bonus/settings';
 
 /**
- * Baut eine Radio-Option einer Gruppe.
+ * Builds a radio option for a group.
+ *
+ * @param group - The name shared by the radio inputs.
+ * @param value - The value submitted by the radio option.
+ * @param label - The visible text of the option.
+ * @param checked - Whether this radio option is selected.
+ * @returns The generated HTML markup.
  */
 function getOptionTemplate(group: string, value: string, label: string, checked: boolean): string {
   return `
@@ -18,7 +24,13 @@ function getOptionTemplate(group: string, value: string, label: string, checked:
 }
 
 /**
- * Baut eine Gruppe mit Überschrift und Optionen.
+ * Builds a group with heading and options.
+ *
+ * @param icon - The SVG markup for the group icon.
+ * @param modifier - The CSS modifier for the group icon.
+ * @param title - The visible heading for the group.
+ * @param options - The HTML markup for the group options.
+ * @returns The generated HTML markup.
  */
 function getGroupTemplate(icon: string, modifier: string, title: string, options: string): string {
   return `
@@ -31,7 +43,10 @@ function getGroupTemplate(icon: string, modifier: string, title: string, options
 }
 
 /**
- * Baut alle drei Gruppen: Theme, Spieler, Spielfeld.
+ * Builds the theme, player and board groups.
+ *
+ * @param settings - The selected game settings.
+ * @returns The generated HTML markup.
  */
 function getGroupsTemplate(settings: GameSettings): string {
   const themes = THEMES.map((t) => getOptionTemplate('theme', t.name, t.label, settings.theme === t.name)).join('');
@@ -43,7 +58,10 @@ function getGroupsTemplate(settings: GameSettings): string {
 }
 
 /**
- * Baut den kleinen Header der Vorschau, wie im echten Spiel.
+ * Builds the preview header to match the game.
+ *
+ * @param theme - The theme used to render the screen or card.
+ * @returns The generated HTML markup.
  */
 function getPreviewHeaderTemplate(theme: ThemeName): string {
   const isCodeVibes = theme === 'code-vibes';
@@ -60,7 +78,10 @@ function getPreviewHeaderTemplate(theme: ThemeName): string {
 }
 
 /**
- * Baut die Theme-Vorschau mit Mini-Header und zwei Karten.
+ * Builds the theme preview with a mini header and two cards.
+ *
+ * @param settings - The selected game settings.
+ * @returns The generated HTML markup.
  */
 export function getPreviewTemplate(settings: GameSettings): string {
   const theme = getTheme(settings.theme ?? 'code-vibes');
@@ -73,7 +94,10 @@ export function getPreviewTemplate(settings: GameSettings): string {
 }
 
 /**
- * Baut die Leiste mit der Auswahl und dem Start-Button.
+ * Builds the selection summary and Start button.
+ *
+ * @param settings - The selected game settings.
+ * @returns The generated HTML markup.
  */
 export function getSummaryTemplate(settings: GameSettings): string {
   const theme = settings.theme ? getTheme(settings.theme).label.replace(' theme', '') : 'Game theme';
@@ -90,7 +114,10 @@ export function getSummaryTemplate(settings: GameSettings): string {
 }
 
 /**
- * Baut das HTML der Settings-Seite.
+ * Builds the settings screen HTML.
+ *
+ * @param settings - The selected game settings.
+ * @returns The generated HTML markup.
  */
 export function getSettingsTemplate(settings: GameSettings): string {
   return `

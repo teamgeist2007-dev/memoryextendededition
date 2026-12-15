@@ -2,14 +2,17 @@ import type { BoardSize, PlayerColor, ThemeName } from './types';
 import type { ThemeConfig } from './interfaces';
 
 // ========================================
-// Bildpfade der Karten
+// Card image paths
 // ========================================
 
 const MOTIFS_PER_THEME = 18;
 const FILE_NUMBER_LENGTH = 2;
 
 /**
- * Erzeugt die 18 Bildpfade eines Themes, z. B. img/cards/foods/01.svg
+ * Creates the 18 image paths for a theme, e.g. img/cards/foods/01.svg.
+ *
+ * @param theme - The theme whose card image paths are needed.
+ * @returns The image paths for the theme.
  */
 function getCardImages(theme: ThemeName): string[] {
   const images: string[] = [];
@@ -21,7 +24,7 @@ function getCardImages(theme: ThemeName): string[] {
 }
 
 // ========================================
-// Die vier Themes
+// The four themes
 // ========================================
 
 export const THEMES: ThemeConfig[] = [
@@ -64,7 +67,7 @@ export const THEMES: ThemeConfig[] = [
 ];
 
 // ========================================
-// Spieler und Spielfeldgrößen
+// Players and board sizes
 // ========================================
 
 export const PLAYERS: { value: PlayerColor, label: string }[] = [
@@ -75,7 +78,10 @@ export const PLAYERS: { value: PlayerColor, label: string }[] = [
 export const BOARD_SIZES: BoardSize[] = [16, 24, 36];
 
 /**
- * Sucht ein Theme über seinen Namen. Ohne Treffer kommt das erste Theme.
+ * Finds a theme by name, defaulting to the first theme.
+ *
+ * @param name - The theme name to look up.
+ * @returns The matching theme configuration, or the default theme.
  */
 export function getTheme(name: ThemeName): ThemeConfig {
   return THEMES.find((theme) => theme.name === name) ?? THEMES[0];

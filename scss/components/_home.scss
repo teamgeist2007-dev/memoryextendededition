@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Startseite
+// Home screen
 // ========================================
 
 .home {
@@ -37,7 +37,7 @@
         line-height: 1;
     }
 
-    // Werte aus Figma (Frame 1440 x 1024), Drehung, Farbe und Deckkraft stecken in der SVG
+    // Figma values (1440 x 1024 frame); rotation, color and opacity are in the SVG
     &__controller {
         position: absolute;
         left: 0;
@@ -50,7 +50,7 @@
 }
 
 // ========================================
-// Controller wippt leicht hin und her
+// Controller gently rocks back and forth
 // ========================================
 
 @keyframes controller-wobble {

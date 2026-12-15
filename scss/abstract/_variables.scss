@@ -4,7 +4,7 @@
 @use './theme-foods' as foods;
 
 // ========================================
-// Breakpoints für Media Queries
+// Breakpoints for media queries
 // ========================================
 
 $breakpoints: (
@@ -17,7 +17,7 @@ $breakpoints: (
 );
 
 // ========================================
-// Abstände
+// Spacing
 // ========================================
 
 $sizes: (
@@ -27,7 +27,7 @@ $sizes: (
 );
 
 // ========================================
-// Grundfarben (Start- und Settings-Seite)
+// Base colors (home and settings screens)
 // ========================================
 
 $colors: (
@@ -44,7 +44,7 @@ $colors: (
 );
 
 // ========================================
-// Schriften
+// Fonts
 // ========================================
 
 $fonts: (
@@ -54,7 +54,7 @@ $fonts: (
 );
 
 // ========================================
-// Theme-Werte: werden zu CSS-Variablen (--name)
+// Theme values become CSS custom properties (--name)
 // ========================================
 
 $themes: (
@@ -65,7 +65,7 @@ $themes: (
 );
 
 // ========================================
-// Hintergrund der Vorschau auf der Settings-Seite
+// Settings preview background
 // ========================================
 
 $preview-backgrounds: (

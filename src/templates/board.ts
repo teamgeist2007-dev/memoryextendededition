@@ -4,14 +4,22 @@ import { escapeHtml, formatTime } from '../bonus/format';
 import { TAG_ICON, PAWN_ICON, EXIT_ICON, CODE_ICON } from './icons';
 
 /**
- * Gibt das Spieler-Icon des Themes zurück.
+ * Returns the player icon for the theme.
+ *
+ * @param theme - The theme used to render the screen or card.
+ * @returns The SVG markup for the player icon.
  */
 export function getPlayerIcon(theme: ThemeName): string {
   return theme === 'code-vibes' ? TAG_ICON : PAWN_ICON;
 }
 
 /**
- * Baut einen Eintrag im Punktestand.
+ * Builds a score entry.
+ *
+ * @param theme - The theme used to render the screen or card.
+ * @param player - The selected player color.
+ * @param points - The number of points to display.
+ * @returns The generated HTML markup.
  */
 function getScoreEntryTemplate(theme: ThemeName, player: PlayerColor, points: number): string {
   const name = theme === 'code-vibes' ? `${player === 'blue' ? 'Blue' : 'Orange'} ` : '';
@@ -22,7 +30,10 @@ function getScoreEntryTemplate(theme: ThemeName, player: PlayerColor, points: nu
 }
 
 /**
- * Baut den Punktestand beider Spieler.
+ * Builds the score for both players.
+ *
+ * @param state - The current game state.
+ * @returns The generated HTML markup.
  */
 export function getScoreTemplate(state: GameState): string {
   const theme = state.theme.name;
@@ -32,7 +43,10 @@ export function getScoreTemplate(state: GameState): string {
 }
 
 /**
- * Baut die Anzeige des aktuellen Spielers.
+ * Builds the current player display.
+ *
+ * @param state - The current game state.
+ * @returns The generated HTML markup.
  */
 export function getCurrentPlayerTemplate(state: GameState): string {
   return `
@@ -46,7 +60,10 @@ export function getCurrentPlayerTemplate(state: GameState): string {
 }
 
 /**
- * Baut den Header über dem Spielfeld.
+ * Builds the header above the board.
+ *
+ * @param state - The current game state.
+ * @returns The generated HTML markup.
  */
 function getHeaderTemplate(state: GameState): string {
   return `
@@ -58,7 +75,10 @@ function getHeaderTemplate(state: GameState): string {
 }
 
 /**
- * Baut eine Karte mit Rückseite und Vorderseite.
+ * Builds a card with its back and front faces.
+ *
+ * @param card - The card to render, including its motif and unique ID.
+ * @returns The generated HTML markup.
  */
 function getCardTemplate(card: Card): string {
   return `
@@ -71,7 +91,10 @@ function getCardTemplate(card: Card): string {
 }
 
 /**
- * Baut das Popup zum Verlassen des Spiels.
+ * Builds the exit game popup.
+ *
+ * @param theme - The theme configuration containing popup button labels.
+ * @returns The generated HTML markup.
  */
 function getPopupTemplate(theme: ThemeConfig): string {
   return `
@@ -87,7 +110,11 @@ function getPopupTemplate(theme: ThemeConfig): string {
 }
 
 /**
- * Baut die ganze Spielseite.
+ * Builds the complete game screen.
+ *
+ * @param state - The current game state.
+ * @param columns - The number of columns in the board grid.
+ * @returns The generated HTML markup.
  */
 export function getGameTemplate(state: GameState, columns: number): string {
   const rows = state.cards.length / columns;
@@ -104,7 +131,12 @@ export function getGameTemplate(state: GameState, columns: number): string {
     </section>`;
 }
 
-/** Shows elapsed time and completed attempts. */
+/**
+ * Shows elapsed time and completed attempts.
+ *
+ * @param state - The current game state.
+ * @returns The generated HTML markup.
+ */
 export function getStatsTemplate(state: GameState): string {
   return `<span>Moves: ${state.moves}</span><span>Time: ${formatTime(state.elapsedSeconds)}</span>`;
 }

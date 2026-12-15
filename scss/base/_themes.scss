@@ -2,7 +2,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Jedes Theme bekommt seine CSS-Variablen
+// Each theme receives its CSS custom properties
 // ========================================
 
 @each $theme, $values in abs.$themes {
@@ -14,7 +14,7 @@
 }
 
 // ========================================
-// Eigener Hintergrund in der Vorschau
+// Separate preview background
 // ========================================
 
 @each $theme, $background in abs.$preview-backgrounds {

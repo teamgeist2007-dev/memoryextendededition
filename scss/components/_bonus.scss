@@ -63,3 +63,7 @@
 .current-player { min-width: 0; flex-wrap: wrap; }
 .bonus-player { max-width: 14ch; font-size: 0.65em; }
 .settings__form, .settings__side { min-width: 0; }
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .game__content > .bonus-stats { margin: 0; }
+}

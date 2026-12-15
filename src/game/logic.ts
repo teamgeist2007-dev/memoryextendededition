@@ -3,7 +3,11 @@ import { getOtherPlayer } from './cards';
 import { getCardButton, updateHeader } from './dom';
 
 /**
- * Dreht eine Karte mit dem Bild nach oben.
+ * Flips a card face up.
+ *
+ * @param state - The current game state.
+ * @param card - The card being processed.
+ * @param button - The button representing the card.
  */
 export function flipCard(state: GameState, card: Card, button: HTMLButtonElement): void {
   card.isFlipped = true;
@@ -12,7 +16,9 @@ export function flipCard(state: GameState, card: Card, button: HTMLButtonElement
 }
 
 /**
- * Markiert eine Karte als gefunden.
+ * Marks a card as matched.
+ *
+ * @param card - The card being processed.
  */
 export function markMatched(card: Card): void {
   card.isMatched = true;
@@ -25,7 +31,9 @@ export function markMatched(card: Card): void {
 }
 
 /**
- * Dreht eine einzelne Karte zurück.
+ * Flips a single card face down.
+ *
+ * @param card - The card being processed.
  */
 export function flipCardBack(card: Card): void {
   card.isFlipped = false;
@@ -38,7 +46,9 @@ export function flipCardBack(card: Card): void {
 }
 
 /**
- * Leert die offenen Karten und entsperrt das Spielfeld.
+ * Clears the open cards and unlocks the board.
+ *
+ * @param state - The current game state.
  */
 export function resetOpenCards(state: GameState): void {
   state.openCards = [];
@@ -46,7 +56,9 @@ export function resetOpenCards(state: GameState): void {
 }
 
 /**
- * Dreht falsche Karten zurück und wechselt den Spieler.
+ * Turns mismatched cards face down and switches players.
+ *
+ * @param state - The current game state.
  */
 export function handleNoPair(state: GameState): void {
   state.openCards.forEach(flipCardBack);

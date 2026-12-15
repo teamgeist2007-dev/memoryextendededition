@@ -1,7 +1,7 @@
 import type { BoardSize, Difficulty, GameMode, PlayerColor, ThemeName } from './types';
 
 // ========================================
-// Einstellungen aus der Settings-Seite
+// Settings selected on the settings screen
 // ========================================
 
 export interface GameSettings {
@@ -14,7 +14,7 @@ export interface GameSettings {
 }
 
 // ========================================
-// Ein Theme mit Namen, Motiven und Button-Texten
+// A theme with its name, motifs and button labels
 // ========================================
 
 export interface ThemeConfig {
@@ -28,7 +28,7 @@ export interface ThemeConfig {
 }
 
 // ========================================
-// Eine einzelne Memory-Karte
+// A single memory card
 // ========================================
 
 export interface Card {
@@ -40,7 +40,7 @@ export interface Card {
 }
 
 // ========================================
-// Der aktuelle Spielstand
+// Current game state
 // ========================================
 
 export interface GameState {

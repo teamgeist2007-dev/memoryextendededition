@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
-    /* Sprache & Zielumgebung */
+    /* Language and target environment */
     "target": "ESNext",
     "lib": ["ESNext", "DOM"],
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
 
-    /* Module & Auflösung */
+    /* Modules and resolution */
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "isolatedModules": true,
@@ -14,7 +14,7 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
 
-    /* Typprüfung */
+    /* Type checking */
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
@@ -25,7 +25,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Sonstiges */
+    /* Other options */
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true

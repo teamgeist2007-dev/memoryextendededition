@@ -1,5 +1,5 @@
 // ========================================
-// Union Types für das Memory-Spiel
+// Union types for the memory game
 // ========================================
 
 export type ThemeName = 'code-vibes' | 'gaming' | 'da-projects' | 'foods';

@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Settings-Seite
+// Settings screen
 // ========================================
 
 .settings {
@@ -51,7 +51,7 @@
         justify-content: space-between;
         gap: 48px;
 
-        @include abs.respond(zero, lg) {
+        @media (max-width: 1200px) {
             flex-direction: column;
         }
     }
@@ -66,9 +66,10 @@
         display: flex;
         flex-direction: column;
         align-items: flex-end;
+        min-width: 0;
         gap: 42px;
 
-        @include abs.respond(zero, lg) {
+        @media (max-width: 1200px) {
             align-items: stretch;
         }
     }
@@ -81,7 +82,7 @@
 }
 
 // ========================================
-// Eine Gruppe mit Überschrift und Optionen
+// Group with heading and options
 // ========================================
 
 .settings-group {

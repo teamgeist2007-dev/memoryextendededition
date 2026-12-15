@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Button-Komponente mit Varianten
+// Button component with variants
 // ========================================
 
 .btn {
@@ -35,7 +35,7 @@
         }
     }
 
-    // Controller im Play-Button
+    // Controller in the Play button
     &__controller {
         position: relative;
         display: block;
@@ -65,7 +65,7 @@
         opacity: 0;
     }
 
-    // Play-Schriftzug
+    // Play label
     &__play {
         display: block;
         width: 83px;
@@ -73,7 +73,7 @@
         flex-shrink: 0;
     }
 
-    // Pfeil im Play-Button
+    // Arrow in the Play button
     &__arrow {
         display: block;
         width: 35px;
@@ -81,7 +81,7 @@
         flex-shrink: 0;
     }
 
-    // Start-Button auf der Settings-Seite
+    // Start button on the settings screen
 
     &--start {
         gap: 8px;
@@ -107,7 +107,7 @@
         }
     }
 
-    // Exit-Button
+    // Exit button
 
     &--exit {
         gap: 10px;
@@ -134,7 +134,7 @@
         }
     }
 
-    // Button auf den Ergebnis-Seiten
+    // Button on result screens
 
     &--result {
         padding: 16px 24px;

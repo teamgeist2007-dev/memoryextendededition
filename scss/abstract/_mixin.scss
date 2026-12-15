@@ -2,7 +2,7 @@
 @use './variables' as var;
 
 // ========================================
-// Flexbox zentrieren
+// Center with flexbox
 // ========================================
 
 @mixin flex-center($direction: column) {
@@ -13,7 +13,7 @@
 }
 
 // ========================================
-// Einblenden mit Animation
+// Animated fade-in
 // ========================================
 
 @mixin fade-in($time: 0.3s, $ease: ease-in-out) {
@@ -33,7 +33,7 @@
 }
 
 // ========================================
-// Media Queries mit Breakpoint-Map
+// Media queries using the breakpoint map
 // ========================================
 
 @mixin respond($minsize: zero, $maxsize: xxl) {
@@ -45,7 +45,7 @@
 }
 
 // ========================================
-// Leichter Hover-Effekt für Buttons
+// Subtle hover effect for buttons
 // ========================================
 
 @mixin hover-lift($distance: -2px) {
@@ -58,7 +58,7 @@
 }
 
 // ========================================
-// SVG füllt das Eltern-Element
+// SVG fills its parent element
 // ========================================
 
 @mixin svg-fill {

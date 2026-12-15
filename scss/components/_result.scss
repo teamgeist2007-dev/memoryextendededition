@@ -1,7 +1,7 @@
 @use '../abstract/main' as abs;
 
 // ========================================
-// Ergebnis-Seiten: Game over, Gewinner, Unentschieden
+// Result screens: game over, winner, draw
 // ========================================
 
 .result {
@@ -70,7 +70,7 @@
         }
     }
 
-    // ---------- Bilder: Figur, Pokal, Waage ----------
+    // ---------- Images: pawn, trophy, scale ----------
 
     &__visual {
         display: inline-flex;
